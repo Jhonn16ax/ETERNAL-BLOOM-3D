@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b18" />
+  <meta name="description" content="Eternal Bloom 3D: una experiencia interactiva de flores tridimensionales creada por JHONN.DEV." />
+  <title>ETERNAL BLOOM 3D — JHONN.DEV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="experience-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="JHONN.DEV inicio">
+        <span class="brand-mark">J.</span>
+        <span>JHONN<span class="brand-dot">.</span>DEV</span>
+      </a>
+      <span class="edition-label"><span class="status-dot"></span> DIGITAL EXPERIENCE / 001</span>
+    </header>
+
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE UNIVERSE OF BEAUTY</p>
+        <h1>Beauty that<br><em>comes to life.</em></h1>
+        <p class="intro">Una flor digital creada para florecer frente a tus ojos. Explora sus colores, observa sus detalles y descubre una experiencia interactiva en 3D.</p>
+
+        <div class="controls-panel">
+          <div class="control-heading">
+            <span>PERSONALIZA TU FLOR</span>
+            <span class="live-label">● LIVE</span>
+          </div>
+          <div class="palette" role="group" aria-label="Seleccionar color de flor">
+            <button class="swatch active" data-color="rose" aria-label="Rosa" title="Rosa"><span class="swatch-rose"></span></button>
+            <button class="swatch" data-color="violet" aria-label="Violeta" title="Violeta"><span class="swatch-violet"></span></button>
+            <button class="swatch" data-color="gold" aria-label="Dorado" title="Dorado"><span class="swatch-gold"></span></button>
+            <button class="swatch" data-color="ice" aria-label="Azul hielo" title="Azul hielo"><span class="swatch-ice"></span></button>
+          </div>
+          <div class="button-row">
+            <button class="primary-button" id="bloomButton"><span>✦</span> Volver a florecer</button>
+            <button class="icon-button" id="rotateButton" aria-label="Activar o pausar rotación" title="Activar o pausar rotación">Ⅱ</button>
+          </div>
+          <p class="hint">Mueve el cursor para explorar · Toca la flor en tu celular</p>
+        </div>
+      </div>
+
+      <div class="flower-stage" id="flowerStage" aria-label="Escena 3D interactiva de una flor">
+        <div class="stage-glow"></div>
+        <div class="stage-ring ring-one"></div>
+        <div class="stage-ring ring-two"></div>
+        <div id="scene"></div>
+        <div class="stage-caption"><span class="caption-line"></span> ETERNAL BLOOM <span class="caption-line"></span></div>
+        <div class="corner-note">3D<br>INTERACTIVE</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>DESIGNED & DEVELOPED BY <strong>JHONN.DEV</strong></span>
+      <span class="footer-right">AN EXPERIENCE THAT NEVER FADES <span>✧</span></span>
+    </footer>
+  </main>
+
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-flower">✿</div>
+    <p>PREPARANDO TU EXPERIENCIA</p>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
