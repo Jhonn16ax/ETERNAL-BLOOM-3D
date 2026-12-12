@@ -1,48 +1,54 @@
-# ETERNAL BLOOM 3D — JHONN.DEV
+# ETERNAL BLOOM — JHONN.DEV
 
-Experiencia web interactiva de una flor 3D creada con HTML, CSS, JavaScript y Three.js.
+Una experiencia web inmersiva para regalar: carta de bienvenida, jardín 3D, mariposas, mensajes secretos, galería personalizable y una sorpresa final.
 
 ## Características
-- Flor 3D generada mediante geometría procedural (no es un video ni una imagen fija).
-- Animación de apertura de pétalos.
-- Cuatro paletas de color.
-- Partículas ambientales y luces dinámicas.
-- Interacción con mouse y pantalla táctil.
-- Diseño adaptable a escritorio y móvil.
+
+- Jardín 3D creado con geometría procedural y Three.js.
+- Flor central animada con apertura de pétalos y cuatro paletas de color.
+- Flores secundarias, partículas luminosas, estrellas y anillos decorativos.
+- Sobre de bienvenida con campo opcional para el nombre de la destinataria.
+- Mariposas interactivas y estrellas que revelan mensajes.
+- Tres tarjetas de recuerdos donde se pueden cargar fotografías propias.
+- Música ambiental sintetizada y opcional, activada por el usuario.
+- Pantalla final con una dedicatoria.
+- Diseño adaptable a escritorio y celular.
 
 ## Cómo ejecutar en Windows 11
 
-### Opción recomendada: Visual Studio Code + Live Server
-1. Instala Visual Studio Code.
-2. Descomprime la carpeta del proyecto.
-3. Abre Visual Studio Code y selecciona **File > Open Folder**.
-4. Selecciona la carpeta del proyecto.
-5. Instala la extensión **Live Server**.
-6. Haz clic derecho sobre `index.html` y selecciona **Open with Live Server**.
-7. Se abrirá el proyecto en el navegador.
+1. Descomprime la carpeta del proyecto.
+2. Abre la carpeta en Visual Studio Code.
+3. Instala la extensión **Live Server**.
+4. Haz clic derecho sobre `index.html` y elige **Open with Live Server**.
+5. Mantén conexión a internet para cargar Three.js y las fuentes web.
 
-También puedes usar cualquier servidor local estático. No abras el archivo con doble clic: los módulos de JavaScript necesitan un servidor local.
+No abras `index.html` directamente con doble clic: los módulos JavaScript necesitan un servidor local.
+
+## Personalización
+
+- Mensaje principal y contenido de bienvenida: edita `index.html`.
+- Colores de la flor: modifica el objeto `palettes` en `main.js`.
+- Mensajes secretos: edita los atributos `data-message` de `index.html`.
+- Colores, tipografía y distribución: edita `styles.css`.
+- Fotos: se cargan desde los controles de la galería en la página.
+
+Las fotos que se seleccionan en la galería se muestran localmente en la pestaña actual; no se suben a un servidor ni se guardan para otras visitas. Para entregar una versión personalizada con fotografías permanentes, agrega los archivos de imagen al proyecto y configura sus rutas.
 
 ## Tecnología
-- HTML5
-- CSS3
+
+- HTML5 y CSS3
 - JavaScript ES Modules
 - Three.js 0.160.0 desde jsDelivr CDN
-
-Se necesita conexión a internet para cargar Three.js y las fuentes web.
-
-## Personalización rápida
-- Colores: busca el objeto `palettes` en `main.js`.
-- Texto y marca: edita `index.html`.
-- Tipografía, tamaños y colores de interfaz: edita `styles.css`.
-- Velocidad de apertura: cambia `bloomDuration` en `main.js`.
+- Web Audio API para crear un ambiente sonoro opcional, sin usar una grabación musical externa
 
 ## Antes de vender
-1. Prueba la experiencia en Chrome y en un celular real.
-2. Incluye una licencia clara que explique cuántos proyectos finales puede crear el comprador y si puede modificar el código.
-3. No vendas este mismo paquete como si fuera exclusivo para cada comprador si también lo vendes a otras personas.
-4. Explica que Three.js y las fuentes se cargan desde servicios externos y requieren internet en esta versión.
-5. Añade tu canal de soporte y una versión del producto antes de publicarlo.
 
-## Licencia de este paquete
-Consulta `LICENCIA-DE-USO.md`, que contiene una plantilla inicial de condiciones para compradores. Revísala y adáptala antes de vender. Las bibliotecas y recursos externos mantienen sus licencias originales.
+1. Prueba la experiencia en varios navegadores y en un celular real.
+2. Personaliza la dedicatoria y los mensajes para cada comprador.
+3. Explica que Three.js y las fuentes web se cargan desde servicios externos y requieren internet.
+4. Define con claridad la licencia de uso y el soporte que ofrecerás.
+5. No prometas exclusividad si el mismo paquete se vende a más compradores.
+
+## Licencia
+
+Consulta `LICENCIA-DE-USO.md`. Es una plantilla inicial que debe revisarse y adaptarse antes de ofrecer el producto comercialmente. Las bibliotecas y recursos externos mantienen sus licencias originales.
