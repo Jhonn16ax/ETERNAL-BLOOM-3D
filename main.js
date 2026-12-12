@@ -14,8 +14,6 @@ const enterGardenButton = $('#enterGarden');
 const recipientInput = $('#recipientInput');
 const messageModal = $('#messageModal');
 const modalMessage = $('#modalMessage');
-const finalOverlay = $('#finalOverlay');
-const soundButton = $('#soundButton');
 
 let recipientName = '';
 let isRotating = true;
@@ -23,8 +21,6 @@ let currentPalette = 'rose';
 let targetX = 0;
 let targetZ = 0;
 let bloomStartedAt = performance.now();
-let soundEngine = null;
-let soundOn = false;
 
 const palettes = {
   rose:   { outer: '#d95a9c', inner: '#ffd0e5', center: '#f4ba55', glow: '#f2a8d0' },
@@ -388,7 +384,6 @@ enterGardenButton.addEventListener('click', () => {
   if (recipientName) {
     $('.hero-title').innerHTML = 'Un jardín<br>para <em>' + recipientName.replace(/[&<>"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char])) + '</em>.';
     $('#introMessage').textContent = recipientName + ', esta flor es para ti: porque hay personas que iluminan los días más simples y hacen que todo florezca. Nunca olvides lo especial que eres. ♡';
-    $('#finalTitle').textContent = 'Para ' + recipientName + ', con cariño.';
   }
   welcomeScreen.classList.add('is-hidden');
   document.body.classList.remove('welcome-open');
@@ -397,89 +392,6 @@ enterGardenButton.addEventListener('click', () => {
 });
 recipientInput.addEventListener('keydown', event => {
   if (event.key === 'Enter') enterGardenButton.click();
-});
-
-// Upload your own photos into the three memory frames. Images stay in this browser tab.
-const photoInputs = [
-  ['#photoOne', '#previewOne'],
-  ['#photoTwo', '#previewTwo'],
-  ['#photoThree', '#previewThree']
-];
-photoInputs.forEach(([inputSelector, previewSelector]) => {
-  const input = $(inputSelector);
-  const preview = $(previewSelector);
-  input.addEventListener('change', () => {
-    const file = input.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      showMessage('Elige un archivo de imagen para decorar este recuerdo. ♡');
-      return;
-    }
-    if (file.size > 8 * 1024 * 1024) {
-      showMessage('La fotografía debe pesar menos de 8 MB para que la página siga cargando rápido.');
-      input.value = '';
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      preview.style.backgroundImage = 'url("' + reader.result + '")';
-      preview.classList.add('has-image');
-      const placeholder = $('.photo-placeholder', preview);
-      if (placeholder) placeholder.remove();
-    };
-    reader.readAsDataURL(file);
-  });
-});
-
-// A gentle synthesized ambient pad (no external song or copyrighted recording).
-function createAmbientSound() {
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextClass) {
-    showMessage('Este navegador no permite reproducir el sonido ambiental. La experiencia 3D sigue funcionando normalmente. ♡');
-    return false;
-  }
-  const context = new AudioContextClass();
-  const master = context.createGain();
-  master.gain.value = 0.0001;
-  master.connect(context.destination);
-  const notes = [130.81, 196, 261.63];
-  const oscillators = notes.map((frequency, index) => {
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    oscillator.type = index === 1 ? 'triangle' : 'sine';
-    oscillator.frequency.value = frequency;
-    gain.gain.value = index === 0 ? .15 : .075;
-    oscillator.connect(gain).connect(master);
-    oscillator.start();
-    return oscillator;
-  });
-  context.resume();
-  master.gain.setTargetAtTime(.022, context.currentTime, .9);
-  soundEngine = { context, master, oscillators };
-  return true;
-}
-soundButton.addEventListener('click', async () => {
-  if (!soundEngine) {
-    soundOn = createAmbientSound();
-  } else {
-    soundOn = !soundOn;
-    await soundEngine.context.resume();
-    soundEngine.master.gain.setTargetAtTime(soundOn ? .022 : .0001, soundEngine.context.currentTime, .7);
-  }
-  soundButton.querySelector('.sound-label').textContent = soundOn ? 'SONIDO ON' : 'SONIDO OFF';
-  soundButton.setAttribute('aria-label', soundOn ? 'Desactivar música ambiental' : 'Activar música ambiental');
-  soundButton.classList.toggle('sound-active', soundOn);
-});
-
-// Closing and opening the final surprise.
-$('#finalSurpriseButton').addEventListener('click', () => { finalOverlay.hidden = false; });
-$('#closeFinal').addEventListener('click', () => { finalOverlay.hidden = true; });
-finalOverlay.addEventListener('click', event => { if (event.target === finalOverlay) finalOverlay.hidden = true; });
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    messageModal.hidden = true;
-    finalOverlay.hidden = true;
-  }
 });
 
 window.addEventListener('beforeunload', () => {
