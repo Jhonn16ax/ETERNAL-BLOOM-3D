@@ -1,15 +1,17 @@
 # ETERNAL BLOOM — JHONN.DEV
 
-Demo web interactiva diseñada para promocionar en redes sociales una experiencia visual de flores 3D, efectos luminosos, mariposas y mensajes secretos.
+Experiencia web 3D interactiva para mostrar una escena cinematográfica de un girasol dorado en un jardín mágico.
 
 ## Características
 
-- Jardín 3D generado con geometría procedural y Three.js.
-- Flor central con animación de apertura de pétalos y cuatro paletas de color.
-- Flores secundarias, partículas luminosas, luces y anillos decorativos.
-- Pantalla inicial tipo sobre para presentar la demo y personalizarla con un nombre opcional.
-- Mariposas interactivas y estrellas que revelan mensajes.
-- Tarjetas con mensajes secretos.
+- Girasol protagonista con 90 pétalos curvos en tres capas.
+- Disco central oscuro con 520 semillas distribuidas en espiral.
+- Tallo orgánico y hojas esculpidas con nervaduras.
+- Jardín con césped procedural, mini girasoles, partículas doradas y anillos de luz.
+- Tres mariposas 3D con alas animadas que vuelan alrededor del girasol y responden al clic.
+- Movimiento de cámara sutil, rotación de la flor y efecto de brillo cinematográfico.
+- Cuatro paletas de color: dorado, rosa, violeta y azul hielo.
+- Sobre de bienvenida con personalización opcional del nombre.
 - Diseño adaptable a computadora y celular.
 
 ## Cómo ejecutar en Windows 11
@@ -18,29 +20,30 @@ Demo web interactiva diseñada para promocionar en redes sociales una experienci
 2. Abre la carpeta en Visual Studio Code.
 3. Instala la extensión **Live Server**.
 4. Haz clic derecho sobre `index.html` y elige **Open with Live Server**.
-5. Mantén conexión a internet para cargar Three.js y las fuentes web.
+5. Mantén conexión a internet para cargar Three.js, sus módulos de postprocesamiento y las fuentes web.
 
 No abras `index.html` directamente con doble clic: los módulos JavaScript necesitan un servidor local.
-
-## Personalización
-
-- Texto de bienvenida y mensajes: edita `index.html`.
-- Colores de la flor: modifica el objeto `palettes` en `main.js`.
-- Interacciones y animaciones: edita `main.js`.
-- Colores, tipografía y distribución: edita `styles.css`.
 
 ## Tecnología
 
 - HTML5 y CSS3
 - JavaScript ES Modules
-- Three.js 0.160.0 desde jsDelivr CDN
+- Three.js 0.160.0
+- EffectComposer, RenderPass y UnrealBloomPass
+- Geometría procedural, instancias 3D y WebGL
+
+## Personalización
+
+- Colores de las flores: objeto `palettes` en `main.js`.
+- Número y forma de pétalos: función `buildFlower`.
+- Mensajes de estrellas: atributos `data-message` en `index.html`.
+- Tipografía, colores y composición: `styles.css`.
 
 ## Antes de vender
 
-1. Prueba la experiencia en varios navegadores y en un celular real.
-2. Personaliza los textos para cada comprador.
-3. Explica que Three.js y las fuentes web se cargan desde servicios externos y requieren internet.
-4. Define con claridad la licencia y el soporte que ofrecerás.
+1. Prueba en varios navegadores y en un celular real.
+2. Explica que Three.js, sus módulos y las fuentes web se cargan desde servicios externos y requieren internet.
+3. Revisa la licencia de uso antes de ofrecer el paquete comercialmente.
 
 ## Licencia
 
