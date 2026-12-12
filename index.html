@@ -3,45 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080b18" />
-  <meta name="description" content="Eternal Bloom 3D: una experiencia interactiva de flores tridimensionales creada por JHONN.DEV." />
-  <title>ETERNAL BLOOM 3D — JHONN.DEV</title>
+  <meta name="theme-color" content="#080817" />
+  <meta name="description" content="Eternal Bloom: un pequeño universo mágico creado por JHONN.DEV para alguien especial." />
+  <title>ETERNAL BLOOM — un regalo de JHONN.DEV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
   <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-      }
-    }
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
   </script>
 </head>
 <body>
+  <div class="sky-noise"></div>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
 
-  <main class="experience-shell">
+  <section class="welcome-screen" id="welcomeScreen" aria-label="Carta de bienvenida">
+    <div class="welcome-stars" aria-hidden="true">✦　　·　　 ✧　　　 ·　　✦</div>
+    <div class="envelope-card">
+      <div class="welcome-kicker"><span class="tiny-star">✦</span> UN DETALLE PARA ALGUIEN ESPECIAL <span class="tiny-star">✦</span></div>
+      <div class="envelope-art" aria-hidden="true">
+        <div class="letter-paper"><span>Para ti</span><b>✿</b></div>
+        <div class="envelope-back"></div><div class="envelope-front"></div><div class="envelope-flap"></div>
+        <span class="seal">J.</span>
+      </div>
+      <p class="welcome-overline">HECHO CON CARIÑO</p>
+      <h1>Hay algo<br><em>bonito para ti.</em></h1>
+      <p class="welcome-copy">Un pequeño universo lleno de flores, luces y detalles. Tómate un momento y descubre lo que preparé.</p>
+      <label class="name-label" for="recipientInput">ESTE REGALO ES PARA</label>
+      <input id="recipientInput" class="recipient-input" type="text" maxlength="28" placeholder="Una persona especial" autocomplete="off">
+      <button class="open-gift-button" id="enterGarden"><span>✦</span> Abrir mi regalo <span class="button-arrow">↗</span></button>
+      <p class="welcome-footnote">UNA EXPERIENCIA DIGITAL · JHONN.DEV</p>
+    </div>
+    <div class="welcome-bottom">DESLIZA, EXPLORA Y DEJA QUE TODO FLOREZCA</div>
+  </section>
+
+  <main class="experience-shell" id="mainExperience">
     <header class="topbar">
       <a class="brand" href="#inicio" aria-label="JHONN.DEV inicio">
-        <span class="brand-mark">J.</span>
-        <span>JHONN<span class="brand-dot">.</span>DEV</span>
+        <span class="brand-mark">J.</span><span>JHONN<span class="brand-dot">.</span>DEV</span>
       </a>
-      <span class="edition-label"><span class="status-dot"></span> DIGITAL EXPERIENCE / 001</span>
+      <div class="topbar-right">
+        <span class="edition-label"><span class="status-dot"></span> A LITTLE GIFT UNIVERSE</span>
+        <button class="sound-button" id="soundButton" aria-label="Activar música ambiental" title="Música ambiental"><span class="sound-icon">♫</span><span class="sound-label">SONIDO OFF</span></button>
+      </div>
     </header>
 
     <section class="hero" id="inicio">
       <div class="hero-copy">
-        <p class="eyebrow">A LITTLE UNIVERSE OF BEAUTY</p>
-        <h1>Beauty that<br><em>comes to life.</em></h1>
-        <p class="intro">Esta flor es para ti: porque hay personas que iluminan los días más simples y hacen que todo florezca. Nunca olvides lo especial que eres. ♡</p>
+        <p class="eyebrow"><span>✧</span> UN JARDÍN HECHO PARA TI</p>
+        <h2 class="hero-title">Hay personas<br>que hacen <em>florecer</em><br>el mundo.</h2>
+        <p class="intro" id="introMessage">Esta flor es para ti: porque hay personas que iluminan los días más simples y hacen que todo florezca. Nunca olvides lo especial que eres. ♡</p>
+        <div class="personal-note"><span class="note-sparkle">✧</span><span>Un detalle pequeño, para alguien extraordinaria.</span></div>
 
         <div class="controls-panel">
-          <div class="control-heading">
-            <span>PERSONALIZA TU FLOR</span>
-            <span class="live-label">● LIVE</span>
-          </div>
+          <div class="control-heading"><span>ELIGE LOS COLORES DE TU JARDÍN</span><span class="live-label">● EN VIVO</span></div>
           <div class="palette" role="group" aria-label="Seleccionar color de flor">
             <button class="swatch active" data-color="rose" aria-label="Rosa" title="Rosa"><span class="swatch-rose"></span></button>
             <button class="swatch" data-color="violet" aria-label="Violeta" title="Violeta"><span class="swatch-violet"></span></button>
@@ -49,34 +66,106 @@
             <button class="swatch" data-color="ice" aria-label="Azul hielo" title="Azul hielo"><span class="swatch-ice"></span></button>
           </div>
           <div class="button-row">
-            <button class="primary-button" id="bloomButton"><span>✦</span> Volver a florecer</button>
-            <button class="icon-button" id="rotateButton" aria-label="Activar o pausar rotación" title="Activar o pausar rotación">Ⅱ</button>
+            <button class="primary-button" id="bloomButton"><span>✦</span> Ver florecer de nuevo</button>
+            <button class="icon-button" id="rotateButton" aria-label="Pausar rotación" title="Pausar rotación">Ⅱ</button>
           </div>
-          <p class="hint">Mueve el cursor para explorar · Toca la flor en tu celular</p>
+          <p class="hint">Mueve el cursor o toca la flor para explorarla.</p>
         </div>
       </div>
 
-      <div class="flower-stage" id="flowerStage" aria-label="Escena 3D interactiva de una flor">
-        <div class="stage-glow"></div>
-        <div class="stage-ring ring-one"></div>
-        <div class="stage-ring ring-two"></div>
+      <div class="flower-stage" id="flowerStage" aria-label="Jardín 3D interactivo">
+        <div class="stage-glow"></div><div class="stage-ring ring-one"></div><div class="stage-ring ring-two"></div>
+        <div class="stage-moon"></div>
         <div id="scene"></div>
+        <div class="butterfly butterfly-one" role="button" tabindex="0" aria-label="Mariposa interactiva"><span>🦋</span></div>
+        <div class="butterfly butterfly-two" role="button" tabindex="0" aria-label="Mariposa interactiva"><span>🦋</span></div>
+        <button class="wish-star star-one" data-message="Que nunca te falten motivos para sonreír. ✨" aria-label="Descubrir mensaje secreto">✦</button>
+        <button class="wish-star star-two" data-message="Tu forma de ser hace más bonito este mundo. ♡" aria-label="Descubrir mensaje secreto">✧</button>
+        <button class="wish-star star-three" data-message="Ojalá la vida te regale tantas cosas bonitas como las que mereces. 🌷" aria-label="Descubrir mensaje secreto">✦</button>
         <div class="stage-caption"><span class="caption-line"></span> ETERNAL BLOOM <span class="caption-line"></span></div>
-        <div class="corner-note">3D<br>INTERACTIVE</div>
+        <div class="corner-note">UN JARDÍN<br><strong>INTERACTIVO</strong></div>
+        <div class="stage-instruction">TOCA LAS ESTRELLAS PARA DESCUBRIR MENSAJES</div>
       </div>
     </section>
 
+    <section class="secret-section" id="mensajes">
+      <div class="section-heading">
+        <p class="eyebrow"><span>01</span> PEQUEÑOS SECRETOS</p>
+        <h2>Un cielo lleno de<br><em>palabras bonitas.</em></h2>
+        <p>Cada estrella guarda un mensaje. Elige una y descubre el tuyo.</p>
+      </div>
+      <div class="message-grid">
+        <button class="message-card message-card-one" data-message="Nunca subestimes la luz que llevas dentro. Incluso en los días nublados, sigues siendo alguien que ilumina. ✨"><span class="message-symbol">✧</span><span class="message-card-label">MENSAJE 01</span><strong>Tu luz es única</strong><span class="message-card-foot">Toca para descubrir ↗</span></button>
+        <button class="message-card message-card-two" data-message="Que nunca te falten sueños por cumplir, lugares por conocer y razones para reír a carcajadas. 🌙"><span class="message-symbol">☾</span><span class="message-card-label">MENSAJE 02</span><strong>Que nunca falten sueños</strong><span class="message-card-foot">Toca para descubrir ↗</span></button>
+        <button class="message-card message-card-three" data-message="No necesitas ser perfecta para ser maravillosa. Tu esencia, así como es, ya tiene algo especial. ♡"><span class="message-symbol">♡</span><span class="message-card-label">MENSAJE 03</span><strong>Así como eres</strong><span class="message-card-foot">Toca para descubrir ↗</span></button>
+      </div>
+    </section>
+
+    <section class="memory-section" id="recuerdos">
+      <div class="memory-heading">
+        <div><p class="eyebrow"><span>02</span> INSTANTES BONITOS</p><h2>Un lugar para<br><em>guardar recuerdos.</em></h2></div>
+        <p class="memory-intro">Puedes colocar aquí fotografías especiales. Pulsa cualquier marco para elegir una imagen de tu dispositivo.</p>
+      </div>
+      <div class="memory-gallery">
+        <label class="memory-card memory-one" for="photoOne">
+          <span class="memory-photo" id="previewOne"><span class="photo-placeholder">✿</span></span>
+          <span class="memory-meta"><span>RECUERDO 01</span><strong>Un momento especial</strong><small>Elegir fotografía ↗</small></span>
+          <input type="file" accept="image/*" id="photoOne" hidden>
+        </label>
+        <label class="memory-card memory-two" for="photoTwo">
+          <span class="memory-photo" id="previewTwo"><span class="photo-placeholder">✧</span></span>
+          <span class="memory-meta"><span>RECUERDO 02</span><strong>Una sonrisa bonita</strong><small>Elegir fotografía ↗</small></span>
+          <input type="file" accept="image/*" id="photoTwo" hidden>
+        </label>
+        <label class="memory-card memory-three" for="photoThree">
+          <span class="memory-photo" id="previewThree"><span class="photo-placeholder">♡</span></span>
+          <span class="memory-meta"><span>RECUERDO 03</span><strong>Algo para recordar</strong><small>Elegir fotografía ↗</small></span>
+          <input type="file" accept="image/*" id="photoThree" hidden>
+        </label>
+      </div>
+      <p class="gallery-note"><span>✦</span> Las fotos que agregues se muestran en este navegador mientras mantengas abierta la página.</p>
+    </section>
+
+    <section class="final-section">
+      <div class="final-orbit orbit-a"></div><div class="final-orbit orbit-b"></div>
+      <div class="final-flower">✿</div>
+      <p class="eyebrow">03 · UN ÚLTIMO DETALLE</p>
+      <h2>Y recuerda:<br><em>mereces cosas bonitas.</em></h2>
+      <p>Que la vida siempre encuentre nuevas formas de sorprenderte, llenarte de alegría y hacerte florecer.</p>
+      <button class="final-button" id="finalSurpriseButton">Descubrir mi sorpresa <span>✦</span></button>
+      <div class="final-signature">CON CARIÑO, <strong>JHONN.DEV</strong></div>
+    </section>
+
     <footer class="footer">
-      <span>DESIGNED & DEVELOPED BY <strong>JHONN.DEV</strong></span>
-      <span class="footer-right">AN EXPERIENCE THAT NEVER FADES <span>✧</span></span>
+      <span>CREADO CON <span class="footer-heart">♡</span> POR <strong>JHONN.DEV</strong></span>
+      <a href="#inicio">VOLVER AL INICIO ↑</a>
+      <span class="footer-right">ETERNAL BLOOM · 001</span>
     </footer>
   </main>
 
-  <div class="loading-screen" id="loadingScreen">
-    <div class="loading-flower">✿</div>
-    <p>PREPARANDO TU EXPERIENCIA</p>
+  <div class="modal-backdrop" id="messageModal" hidden>
+    <div class="message-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close-modal aria-label="Cerrar">×</button>
+      <span class="modal-flower">✿</span><p class="eyebrow">UN MENSAJE PARA TI</p>
+      <h2 id="modalTitle">Algo bonito</h2><p class="modal-message" id="modalMessage"></p>
+      <button class="modal-ok" data-close-modal>Guardar en el corazón ♡</button>
+    </div>
   </div>
 
+  <div class="final-overlay" id="finalOverlay" hidden>
+    <div class="final-card" role="dialog" aria-modal="true" aria-labelledby="finalTitle">
+      <button class="modal-close" id="closeFinal" aria-label="Cerrar">×</button>
+      <div class="final-card-flower">🌷</div>
+      <p class="eyebrow">ESTE DETALLE ES PARA TI</p>
+      <h2 id="finalTitle">Para ti, <em>con cariño.</em></h2>
+      <p>Así como esta flor, deseo que cada día encuentres una razón nueva para abrirte al mundo, brillar a tu manera y recordar lo valiosa que eres.</p>
+      <div class="final-card-divider">✧　♡　✧</div>
+      <strong>Que nunca dejes de florecer.</strong>
+      <small>ETERNAL BLOOM · JHONN.DEV</small>
+    </div>
+  </div>
+
+  <div class="loading-screen" id="loadingScreen"><div class="loading-flower">✿</div><p>PREPARANDO TU JARDÍN</p></div>
   <script type="module" src="./main.js"></script>
 </body>
 </html>
