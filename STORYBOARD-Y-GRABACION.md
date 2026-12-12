@@ -2,7 +2,7 @@
 
 ## Preparar la demo
 
-1. Abre https://eternal-bloom-3d.vercel.app/ en el navegador.
+1. Abre https://eternal-bloom-jhonn6-demo.vercel.app/ en el navegador.
 2. Comprueba que la escena haya terminado de cargar.
 3. Entra al jardín y deja que el girasol complete su animación.
 4. Cierra pestañas, notificaciones y ventanas que puedan distraer.
