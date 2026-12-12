@@ -13,7 +13,7 @@ Les presento **ETERNAL BLOOM**, un girasol interactivo creado con código, anima
 
 Esto es solo el comienzo. **¿Qué debería crear después?**
 
-Demo: https://eternal-bloom-3d.vercel.app/
+Demo: https://eternal-bloom-jhonn6-demo.vercel.app/
 
 ## Hooks alternativos
 
