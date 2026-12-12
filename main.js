@@ -17,16 +17,16 @@ const modalMessage = $('#modalMessage');
 
 let recipientName = '';
 let isRotating = true;
-let currentPalette = 'rose';
+let currentPalette = 'gold';
 let targetX = 0;
 let targetZ = 0;
 let bloomStartedAt = performance.now();
 
 const palettes = {
-  rose:   { outer: '#d95a9c', inner: '#ffd0e5', center: '#f4ba55', glow: '#f2a8d0' },
-  violet: { outer: '#8056c9', inner: '#e6c9ff', center: '#f4c36b', glow: '#b59aff' },
-  gold:   { outer: '#c77b26', inner: '#ffe7a0', center: '#fff0b0', glow: '#f5d18b' },
-  ice:    { outer: '#5596c9', inner: '#d7f4ff', center: '#f4d77a', glow: '#9cdfff' }
+  rose:   { outer: '#b9477f', inner: '#ffd0e5', center: '#57301f', glow: '#f2a8d0' },
+  violet: { outer: '#7046b7', inner: '#e6c9ff', center: '#4b2b22', glow: '#b59aff' },
+  gold:   { outer: '#c9790c', inner: '#fff08a', center: '#52301d', glow: '#ffd45c' },
+  ice:    { outer: '#478dbd', inner: '#d7f4ff', center: '#463027', glow: '#9cdfff' }
 };
 
 const scene = new THREE.Scene();
@@ -44,13 +44,13 @@ renderer.domElement.setAttribute('aria-label', 'Modelo tridimensional de una flo
 mount.appendChild(renderer.domElement);
 
 scene.add(new THREE.HemisphereLight(0xd8dcff, 0x241426, 2.15));
-const keyLight = new THREE.DirectionalLight(0xffd9ec, 3.1);
+const keyLight = new THREE.DirectionalLight(0xffedc8, 3.35);
 keyLight.position.set(3.5, 7, 5);
 scene.add(keyLight);
 const rimLight = new THREE.PointLight(0x9d8cff, 30, 14);
 rimLight.position.set(-3.5, 2.4, -3);
 scene.add(rimLight);
-const fillLight = new THREE.PointLight(0xff8dbd, 17, 11);
+const fillLight = new THREE.PointLight(0xffc45e, 19, 11);
 fillLight.position.set(2, 1.5, 4);
 scene.add(fillLight);
 const gardenLight = new THREE.PointLight(0x7c79ff, 12, 12);
@@ -70,24 +70,33 @@ function makePetalGeometry(length, width, curve) {
   const positions = [];
   const colors = [];
   const indices = [];
-  const rows = 24;
-  const columns = 14;
+  const rows = 30;
+  const columns = 16;
   const outer = new THREE.Color(palettes[currentPalette].outer);
   const inner = new THREE.Color(palettes[currentPalette].inner);
+  const vein = new THREE.Color('#fff6c7');
+
   for (let row = 0; row <= rows; row++) {
     const v = row / rows;
+    // Narrow base, full shoulders and a clean pointed tip, like a sunflower ray floret.
+    const profile = Math.pow(Math.sin(Math.PI * Math.pow(v, .9)), .62) * (.78 + .22 * v);
     for (let col = 0; col <= columns; col++) {
       const u = (col / columns) * 2 - 1;
-      const spread = Math.pow(Math.sin(Math.PI * v), 0.72);
-      const x = u * width * spread;
-      const y = curve * Math.sin(Math.PI * v) + .075 * (1 - u * u) * Math.sin(Math.PI * v);
+      const edgeWave = 1 + .045 * Math.cos(u * Math.PI * 5) * Math.sin(Math.PI * v);
+      const x = u * width * profile * edgeWave;
+      const y = curve * Math.sin(Math.PI * v) + .10 * (1 - u * u) * Math.sin(Math.PI * v)
+        + .018 * Math.cos(u * Math.PI * 2) * Math.sin(Math.PI * v);
       const z = v * length;
       positions.push(x, y, z);
-      const blend = Math.min(1, v * .8 + (1 - Math.abs(u)) * .14);
+
+      const blend = THREE.MathUtils.clamp(v * .88 + (1 - Math.abs(u)) * .10, 0, 1);
       const color = outer.clone().lerp(inner, blend);
+      const centerVein = (1 - Math.abs(u)) * Math.sin(Math.PI * v) * .20;
+      color.lerp(vein, centerVein);
       colors.push(color.r, color.g, color.b);
     }
   }
+
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < columns; col++) {
       const a = row * (columns + 1) + col;
@@ -116,25 +125,30 @@ function createPetalLayer(count, length, width, rotationOffset, scale = 1, delay
   const material = new THREE.MeshStandardMaterial({
     vertexColors: true,
     side: THREE.DoubleSide,
-    roughness: .36,
-    metalness: .025,
+    roughness: .42,
+    metalness: .015,
     emissive: new THREE.Color(palettes[currentPalette].outer),
-    emissiveIntensity: .045
+    emissiveIntensity: currentPalette === 'gold' ? .075 : .045
   });
   petalMaterials.push(material);
+
   for (let i = 0; i < count; i++) {
     const petal = new THREE.Group();
-    petal.rotation.y = i / count * Math.PI * 2 + rotationOffset;
-    petal.rotation.x = -.16 - (i % 3) * .045;
-    petal.rotation.z = (i % 2 ? 1 : -1) * .025;
-    const geometry = makePetalGeometry(length, width, .18);
+    const angle = i / count * Math.PI * 2 + rotationOffset;
+    petal.rotation.y = angle;
+    petal.rotation.x = -.20 - (i % 4) * .025;
+    petal.rotation.z = (i % 2 ? 1 : -1) * .018;
+
+    const geometry = makePetalGeometry(length, width, .16);
     petalGeometries.push(geometry);
     const mesh = new THREE.Mesh(geometry, material);
     mesh.scale.set(scale, 1, 1);
     mesh.castShadow = true;
+    mesh.receiveShadow = true;
     petal.add(mesh);
+
     petal.scale.setScalar(.001);
-    petal.userData.delay = i * 45 + delayOffset;
+    petal.userData.delay = (i % count) * 28 + delayOffset;
     flowerHead.add(petal);
     petalGroups.push(petal);
   }
@@ -147,20 +161,43 @@ const centerMaterial = new THREE.MeshStandardMaterial({
   emissive: '#7d4b25',
   emissiveIntensity: .12
 });
-const center = new THREE.Mesh(new THREE.SphereGeometry(.235, 32, 24), centerMaterial);
-center.scale.set(1, .55, 1);
+const center = new THREE.Mesh(new THREE.SphereGeometry(.255, 40, 32), centerMaterial);
+center.scale.set(1, .58, 1);
 flowerHead.add(center);
-const seedMaterial = new THREE.MeshStandardMaterial({ color: '#fff0c5', roughness: .5 });
-for (let i = 0; i < 85; i++) {
-  const radius = .07 + Math.random() * .15;
-  const angle = Math.random() * Math.PI * 2;
-  const seed = new THREE.Mesh(
-    new THREE.SphereGeometry(.009 + Math.random() * .009, 6, 5),
-    seedMaterial
-  );
-  seed.position.set(Math.cos(angle) * radius, .13 + (Math.random() - .5) * .07, Math.sin(angle) * radius);
-  flowerHead.add(seed);
+// Sunflower seed disk: two instanced seed tones arranged in a Fibonacci spiral.
+const seedGeometries = [
+  new THREE.SphereGeometry(.0105, 7, 6),
+  new THREE.SphereGeometry(.009, 7, 6)
+];
+const seedMaterials = [
+  new THREE.MeshStandardMaterial({ color: '#3b2419', roughness: .82 }),
+  new THREE.MeshStandardMaterial({ color: '#79502b', roughness: .78 })
+];
+const seedMeshes = [
+  new THREE.InstancedMesh(seedGeometries[0], seedMaterials[0], 150),
+  new THREE.InstancedMesh(seedGeometries[1], seedMaterials[1], 150)
+];
+const seedDummy = new THREE.Object3D();
+const seedCount = 300;
+const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+for (let i = 0; i < seedCount; i++) {
+  const radius = .218 * Math.sqrt((i + .5) / seedCount);
+  const angle = i * goldenAngle;
+  const x = Math.cos(angle) * radius;
+  const z = Math.sin(angle) * radius;
+  const y = .148 * Math.sqrt(Math.max(.08, 1 - (radius / .255) ** 2));
+  seedDummy.position.set(x, y, z);
+  seedDummy.rotation.set((Math.random() - .5) * .25, angle, (Math.random() - .5) * .25);
+  const size = .78 + Math.random() * .42;
+  seedDummy.scale.set(size, 1.15 * size, size);
+  seedDummy.updateMatrix();
+  const meshIndex = i % 2;
+  seedMeshes[meshIndex].setMatrixAt(Math.floor(i / 2), seedDummy.matrix);
 }
+seedMeshes.forEach(mesh => {
+  mesh.instanceMatrix.needsUpdate = true;
+  flowerHead.add(mesh);
+});
 
 const stemMaterial = new THREE.MeshStandardMaterial({ color: '#397e62', roughness: .72 });
 const stem = new THREE.Mesh(new THREE.CylinderGeometry(.045, .07, 2.95, 12), stemMaterial);
@@ -187,9 +224,10 @@ const veinMaterial = new THREE.MeshStandardMaterial({ color: '#b3d39a', roughnes
 
 function buildFlower() {
   clearPetals();
-  createPetalLayer(15, 1.22, .38, 0, 1, 0);
-  createPetalLayer(12, .94, .34, .18, .93, 180);
-  createPetalLayer(9, .67, .29, .08, .84, 330);
+  // Three dense, staggered layers create the full golden crown of a sunflower.
+  createPetalLayer(32, 1.48, .205, 0, 1, 0);
+  createPetalLayer(27, 1.27, .185, .09, .94, 120);
+  createPetalLayer(21, 1.02, .158, .04, .87, 240);
   bloomStartedAt = performance.now();
 }
 buildFlower();
@@ -295,7 +333,7 @@ resize();
 function setPalette(name) {
   if (!palettes[name]) return;
   currentPalette = name;
-  keyLight.color.set(name === 'ice' ? '#d4efff' : name === 'gold' ? '#ffe0a0' : '#ffd6e8');
+  keyLight.color.set(name === 'ice' ? '#d4efff' : name === 'gold' ? '#fff0c6' : '#ffd6e8');
   fillLight.color.set(palettes[name].glow);
   particleMaterial.color.set(palettes[name].inner);
   centerMaterial.color.set(palettes[name].center);
@@ -308,7 +346,7 @@ function bloomAgain() {
   bloomStartedAt = performance.now();
   petalGroups.forEach((petal, index) => {
     petal.scale.setScalar(.001);
-    petal.userData.delay = (index % 15) * 42;
+    petal.userData.delay = (index % 32) * 25;
   });
 }
 bloomButton?.addEventListener('click', bloomAgain);
@@ -401,7 +439,8 @@ window.addEventListener('beforeunload', () => {
   starGeometry.dispose();
   center.geometry.dispose();
   centerMaterial.dispose();
-  seedMaterial.dispose();
+  seedGeometries.forEach(geometry => geometry.dispose());
+  seedMaterials.forEach(material => material.dispose());
   stem.geometry.dispose();
   stemMaterial.dispose();
 });
