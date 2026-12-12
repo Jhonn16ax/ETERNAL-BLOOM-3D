@@ -353,51 +353,304 @@ function addLeaf(side, y, length, phase) {
 addLeaf(1, -0.48, 0.98, 0.3);
 addLeaf(-1, -0.91, 0.82, 2.0);
 
-// A lush dark-green ground with hundreds of grass blades.
+// A richer enchanted garden floor: sculpted soil, moss, lush grass and a reflective stream.
+const groundGeometry = new THREE.CircleGeometry(5.2, 160);
+const groundPositions = groundGeometry.attributes.position;
+const groundColors = [];
+const soilDark = new THREE.Color('#14251d');
+const soilGreen = new THREE.Color('#304a2c');
+const soilLight = new THREE.Color('#425c35');
+
+for (let i = 0; i < groundPositions.count; i++) {
+  const x = groundPositions.getX(i);
+  const z = groundPositions.getY(i);
+  const radius = Math.sqrt(x * x + z * z);
+  const undulation =
+    Math.sin(x * 1.45) * Math.cos(z * 1.2) * 0.018 +
+    Math.sin(radius * 3.1) * 0.012;
+  groundPositions.setZ(i, undulation);
+
+  const variation = 0.5 + 0.25 * Math.sin(x * 1.8 + z * 0.7) +
+    0.18 * Math.cos(z * 2.1 - x * 0.6);
+  const color = soilDark.clone().lerp(soilGreen, THREE.MathUtils.clamp(variation, 0, 1));
+  color.lerp(soilLight, Math.max(0, Math.sin(x * 2.4) * Math.cos(z * 1.9)) * 0.14);
+  color.multiplyScalar(1 - THREE.MathUtils.smoothstep(radius, 4.1, 5.2) * 0.24);
+  groundColors.push(color.r, color.g, color.b);
+}
+groundGeometry.setAttribute('color', new THREE.Float32BufferAttribute(groundColors, 3));
+groundGeometry.computeVertexNormals();
+
 const ground = new THREE.Mesh(
-  new THREE.CircleGeometry(5.2, 112),
-  new THREE.MeshStandardMaterial({ color: '#17251d', roughness: 0.98, metalness: 0, side: THREE.DoubleSide })
+  groundGeometry,
+  new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    roughness: 0.94,
+    metalness: 0.02,
+    side: THREE.DoubleSide
+  })
 );
 ground.rotation.x = -Math.PI / 2;
 ground.position.y = -1.56;
 ground.receiveShadow = true;
 scene.add(ground);
 
+// Soft moss cushions give the floor a layered, natural surface.
+const mossGeometry = new THREE.SphereGeometry(1, 18, 12);
+const mossMaterials = [
+  new THREE.MeshStandardMaterial({ color: '#284c32', roughness: 1 }),
+  new THREE.MeshStandardMaterial({ color: '#365b38', roughness: 1 }),
+  new THREE.MeshStandardMaterial({ color: '#49653c', roughness: 1 })
+];
+for (let i = 0; i < 34; i++) {
+  const angle = Math.random() * Math.PI * 2;
+  const radius = 2.1 + Math.random() * 2.7;
+  const patch = new THREE.Mesh(mossGeometry, mossMaterials[i % mossMaterials.length]);
+  patch.position.set(Math.cos(angle) * radius, -1.535, Math.sin(angle) * radius);
+  patch.scale.set(0.35 + Math.random() * 0.55, 0.035 + Math.random() * 0.025, 0.24 + Math.random() * 0.42);
+  patch.rotation.y = Math.random() * Math.PI;
+  patch.receiveShadow = true;
+  scene.add(patch);
+}
+
+// Delicate golden garden rings remain visible through the grass.
 const gardenHalo = new THREE.Mesh(
   new THREE.TorusGeometry(3.95, 0.012, 8, 160),
-  new THREE.MeshBasicMaterial({ color: '#c58c47', transparent: true, opacity: 0.30 })
+  new THREE.MeshBasicMaterial({ color: '#c58c47', transparent: true, opacity: 0.25 })
 );
 gardenHalo.rotation.x = Math.PI / 2;
-gardenHalo.position.y = -1.535;
+gardenHalo.position.y = -1.525;
 scene.add(gardenHalo);
 const gardenHaloInner = new THREE.Mesh(
   new THREE.TorusGeometry(2.45, 0.008, 8, 140),
-  new THREE.MeshBasicMaterial({ color: '#e3b86e', transparent: true, opacity: 0.17 })
+  new THREE.MeshBasicMaterial({ color: '#e3b86e', transparent: true, opacity: 0.13 })
 );
 gardenHaloInner.rotation.x = Math.PI / 2;
-gardenHaloInner.position.y = -1.532;
+gardenHaloInner.position.y = -1.523;
 scene.add(gardenHaloInner);
 
-const grassGeometry = new THREE.ConeGeometry(0.022, 0.32, 5, 1);
+// Dense, varied grass catches the warm light around the flower.
+const grassGeometry = new THREE.ConeGeometry(0.020, 0.29, 5, 1);
 const grassMaterial = new THREE.MeshStandardMaterial({ color: '#4c8150', roughness: 0.9, side: THREE.DoubleSide });
-const grass = new THREE.InstancedMesh(grassGeometry, grassMaterial, 760);
+const grass = new THREE.InstancedMesh(grassGeometry, grassMaterial, 1320);
 const grassDummy = new THREE.Object3D();
-for (let i = 0; i < 760; i++) {
+for (let i = 0; i < 1320; i++) {
   const angle = Math.random() * Math.PI * 2;
-  const radius = 0.9 + Math.sqrt(Math.random()) * 4.25;
-  const height = 0.55 + Math.random() * 1.35;
-  grassDummy.position.set(Math.cos(angle) * radius, -1.56 + 0.16 * height, Math.sin(angle) * radius);
-  grassDummy.rotation.set((Math.random() - 0.5) * 0.22, Math.random() * Math.PI, (Math.random() - 0.5) * 0.22);
-  grassDummy.scale.set(0.75 + Math.random() * 0.8, height, 0.75 + Math.random() * 0.8);
+  const radius = 0.85 + Math.sqrt(Math.random()) * 4.2;
+  const height = 0.45 + Math.random() * 1.55;
+  grassDummy.position.set(Math.cos(angle) * radius, -1.56 + 0.145 * height, Math.sin(angle) * radius);
+  grassDummy.rotation.set((Math.random() - 0.5) * 0.24, Math.random() * Math.PI, (Math.random() - 0.5) * 0.24);
+  grassDummy.scale.set(0.72 + Math.random() * 0.78, height, 0.72 + Math.random() * 0.78);
   grassDummy.updateMatrix();
   grass.setMatrixAt(i, grassDummy.matrix);
-  const tint = new THREE.Color().setHSL(0.27 + Math.random() * 0.07, 0.34 + Math.random() * 0.18, 0.24 + Math.random() * 0.18);
+  const tint = new THREE.Color().setHSL(0.27 + Math.random() * 0.08, 0.35 + Math.random() * 0.2, 0.22 + Math.random() * 0.2);
   grass.setColorAt(i, tint);
 }
 grass.instanceMatrix.needsUpdate = true;
 if (grass.instanceColor) grass.instanceColor.needsUpdate = true;
 grass.receiveShadow = true;
 scene.add(grass);
+
+// A narrow winding stream adds a reflective foreground layer.
+const streamCurve = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-2.85, -1.515, 4.02),
+  new THREE.Vector3(-2.1, -1.508, 3.72),
+  new THREE.Vector3(-1.05, -1.505, 3.88),
+  new THREE.Vector3(0.05, -1.505, 3.72),
+  new THREE.Vector3(1.15, -1.508, 3.91),
+  new THREE.Vector3(2.12, -1.512, 3.72),
+  new THREE.Vector3(2.9, -1.515, 4.02)
+]);
+const streamPositions = [];
+const streamIndices = [];
+const streamEdgeA = [];
+const streamEdgeB = [];
+const streamSegments = 100;
+
+for (let i = 0; i <= streamSegments; i++) {
+  const t = i / streamSegments;
+  const point = streamCurve.getPoint(t);
+  const tangent = streamCurve.getTangent(t).normalize();
+  const side = new THREE.Vector3(-tangent.z, 0, tangent.x);
+  const halfWidth = 0.22 + 0.045 * Math.sin(t * Math.PI * 4);
+  const ripple = Math.sin(t * Math.PI * 13) * 0.006;
+  const left = point.clone().addScaledVector(side, halfWidth);
+  const right = point.clone().addScaledVector(side, -halfWidth);
+  left.y += 0.022 + ripple;
+  right.y += 0.022 + ripple;
+  streamPositions.push(left.x, left.y, left.z, right.x, right.y, right.z);
+  streamEdgeA.push(left.clone());
+  streamEdgeB.push(right.clone());
+
+  if (i < streamSegments) {
+    const a = i * 2;
+    streamIndices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+  }
+}
+const streamGeometry = new THREE.BufferGeometry();
+streamGeometry.setAttribute('position', new THREE.Float32BufferAttribute(streamPositions, 3));
+streamGeometry.setIndex(streamIndices);
+streamGeometry.computeVertexNormals();
+const stream = new THREE.Mesh(
+  streamGeometry,
+  new THREE.MeshPhysicalMaterial({
+    color: '#315b68',
+    metalness: 0.34,
+    roughness: 0.19,
+    clearcoat: 0.95,
+    clearcoatRoughness: 0.12,
+    transparent: true,
+    opacity: 0.91,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  })
+);
+stream.receiveShadow = true;
+scene.add(stream);
+
+const streamEdgeMaterial = new THREE.MeshBasicMaterial({
+  color: '#a5e3d5',
+  transparent: true,
+  opacity: 0.48
+});
+scene.add(new THREE.Mesh(
+  new THREE.TubeGeometry(new THREE.CatmullRomCurve3(streamEdgeA), 96, 0.009, 5, false),
+  streamEdgeMaterial
+));
+scene.add(new THREE.Mesh(
+  new THREE.TubeGeometry(new THREE.CatmullRomCurve3(streamEdgeB), 96, 0.009, 5, false),
+  streamEdgeMaterial
+));
+
+// Small water glints are subtle, so the stream does not compete with the sunflower.
+const waterGlintMaterial = new THREE.MeshBasicMaterial({
+  color: '#d5fff0',
+  transparent: true,
+  opacity: 0.44
+});
+for (let i = 0; i < 7; i++) {
+  const t = 0.12 + i * 0.125;
+  const point = streamCurve.getPoint(t);
+  const glint = new THREE.Mesh(
+    new THREE.TorusGeometry(0.075 + (i % 2) * 0.025, 0.005, 5, 24),
+    waterGlintMaterial
+  );
+  glint.position.set(point.x, -1.478, point.z);
+  glint.rotation.x = Math.PI / 2;
+  glint.rotation.z = 0.22 * Math.sin(i);
+  scene.add(glint);
+}
+
+// Low-poly stones soften the edge of the garden and frame the stream.
+const stoneGeometry = new THREE.IcosahedronGeometry(1, 0);
+const stoneMaterials = [
+  new THREE.MeshStandardMaterial({ color: '#354044', roughness: 0.88 }),
+  new THREE.MeshStandardMaterial({ color: '#4b4b49', roughness: 0.9 }),
+  new THREE.MeshStandardMaterial({ color: '#5b594d', roughness: 0.92 })
+];
+for (let i = 0; i < 22; i++) {
+  const angle = Math.random() * Math.PI * 2;
+  const radius = 3.75 + Math.random() * 1.05;
+  const size = 0.12 + Math.random() * 0.22;
+  const stone = new THREE.Mesh(stoneGeometry, stoneMaterials[i % stoneMaterials.length]);
+  stone.position.set(Math.cos(angle) * radius, -1.56 + size * 0.22, Math.sin(angle) * radius);
+  stone.scale.set(size * 1.25, size * 0.62, size * (0.82 + Math.random() * 0.35));
+  stone.rotation.set(Math.random() * 0.3, Math.random() * Math.PI, Math.random() * 0.22);
+  stone.castShadow = true;
+  stone.receiveShadow = true;
+  scene.add(stone);
+}
+
+// Tiny violet and ivory flowers add color between the grass blades.
+function addGroundFlower(x, z, size, petalColor) {
+  const group = new THREE.Group();
+  group.position.set(x, -1.545, z);
+  group.scale.setScalar(size);
+
+  const stem = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.008, 0.012, 0.18, 6),
+    new THREE.MeshStandardMaterial({ color: '#47734a', roughness: 0.9 })
+  );
+  stem.position.y = 0.085;
+  group.add(stem);
+
+  const petalsMaterial = new THREE.MeshStandardMaterial({
+    color: petalColor,
+    emissive: petalColor,
+    emissiveIntensity: 0.09,
+    roughness: 0.58,
+    side: THREE.DoubleSide
+  });
+  const flowerHeadSmall = new THREE.Group();
+  flowerHeadSmall.position.y = 0.18;
+  for (let i = 0; i < 5; i++) {
+    const angle = i / 5 * Math.PI * 2;
+    const petal = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), petalsMaterial);
+    petal.scale.set(0.76, 0.32, 1.35);
+    petal.position.set(Math.sin(angle) * 0.075, 0, Math.cos(angle) * 0.075);
+    petal.rotation.y = angle;
+    flowerHeadSmall.add(petal);
+  }
+  const center = new THREE.Mesh(
+    new THREE.SphereGeometry(0.043, 10, 8),
+    new THREE.MeshStandardMaterial({ color: '#e5bd60', roughness: 0.7 })
+  );
+  center.position.y = 0.012;
+  flowerHeadSmall.add(center);
+  group.add(flowerHeadSmall);
+  scene.add(group);
+}
+
+const flowerAccentColors = ['#a78ad8', '#d5a7e8', '#e9c9ed', '#f1c2cc'];
+for (let i = 0; i < 32; i++) {
+  const angle = Math.random() * Math.PI * 2;
+  const radius = 3.35 + Math.random() * 1.35;
+  addGroundFlower(
+    Math.cos(angle) * radius,
+    Math.sin(angle) * radius,
+    0.42 + Math.random() * 0.48,
+    flowerAccentColors[i % flowerAccentColors.length]
+  );
+}
+
+// A few softly glowing mushrooms create small points of warmth near the stones.
+function addGlowMushroom(x, z, size, color) {
+  const mushroom = new THREE.Group();
+  mushroom.position.set(x, -1.555, z);
+  mushroom.scale.setScalar(size);
+
+  const stem = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.035, 0.05, 0.17, 9),
+    new THREE.MeshStandardMaterial({ color: '#e4d8ae', roughness: 0.72 })
+  );
+  stem.position.y = 0.085;
+  mushroom.add(stem);
+
+  const capMaterial = new THREE.MeshStandardMaterial({
+    color,
+    emissive: color,
+    emissiveIntensity: 0.5,
+    roughness: 0.38
+  });
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), capMaterial);
+  cap.scale.set(0.16, 0.095, 0.16);
+  cap.position.y = 0.18;
+  mushroom.add(cap);
+  scene.add(mushroom);
+}
+addGlowMushroom(-3.9, 1.65, 0.82, '#e2a65e');
+addGlowMushroom(3.85, 1.72, 0.74, '#d99d55');
+addGlowMushroom(-2.35, 3.45, 0.62, '#d8a1e8');
+addGlowMushroom(2.55, 3.42, 0.68, '#e5bd72');
+
+// A few larger mossy stones near the front bank make the new floor feel grounded.
+for (const [x, z, scale] of [[-2.65, 3.95, 0.38], [-1.95, 4.25, 0.26], [2.05, 4.2, 0.32], [2.75, 3.95, 0.4]]) {
+  const stone = new THREE.Mesh(stoneGeometry, stoneMaterials[0]);
+  stone.position.set(x, -1.49, z);
+  stone.scale.set(scale, scale * 0.55, scale * 0.82);
+  stone.rotation.y = x * 0.4;
+  stone.castShadow = true;
+  scene.add(stone);
+}
 
 // Smaller sunflowers across the garden replace the previous daisy-like props.
 function addMiniSunflower(x, z, size, height) {
