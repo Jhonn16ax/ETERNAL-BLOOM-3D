@@ -11,7 +11,7 @@ Este repositorio contiene el material de planificación y publicación para prom
 
 ## Enlaces
 
-- **Demo publicada:** https://eternal-bloom-3d.vercel.app/
+- **Demo publicada:** https://eternal-bloom-jhonn6-demo.vercel.app/
 - **Repositorio:** https://github.com/Jhonn16ax/ETERNAL-BLOOM-3D
 
 ## Archivos
