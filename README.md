@@ -1,50 +1,50 @@
-# ETERNAL BLOOM — JHONN.DEV
+# ETERNAL BLOOM 3D — KIT DE PROMOCIÓN PARA TIKTOK
 
-Experiencia web 3D interactiva para mostrar una escena cinematográfica de un girasol dorado en un jardín mágico.
+**Marca:** JHONN.DEV  
+**Producto:** ETERNAL BLOOM 3D  
+**Formato principal:** video vertical corto para TikTok  
+**Duración sugerida:** 18–20 segundos
 
-## Características
+Este repositorio contiene el material de planificación y publicación para promocionar ETERNAL BLOOM 3D en TikTok: guion, storyboard, textos en pantalla, instrucciones de grabación y copies.
 
-- Girasol protagonista con 90 pétalos curvos en tres capas.
-- Disco central oscuro con 520 semillas distribuidas en espiral.
-- Tallo orgánico y hojas esculpidas con nervaduras.
-- Jardín con césped procedural, mini girasoles, partículas doradas y anillos de luz.
-- Tres mariposas 3D con alas animadas que vuelan alrededor del girasol y responden al clic.
-- Movimiento de cámara sutil, rotación de la flor y efecto de brillo cinematográfico.
-- Cuatro paletas de color: dorado, rosa, violeta y azul hielo.
-- Sobre de bienvenida con personalización opcional del nombre.
-- Diseño adaptable a computadora y celular.
+> Este repositorio se ha preparado como carpeta de promoción. Ya no contiene el código fuente de la aplicación web.
 
-## Cómo ejecutar en Windows 11
+## Enlaces
 
-1. Descomprime la carpeta del proyecto.
-2. Abre la carpeta en Visual Studio Code.
-3. Instala la extensión **Live Server**.
-4. Haz clic derecho sobre `index.html` y elige **Open with Live Server**.
-5. Mantén conexión a internet para cargar Three.js, sus módulos de postprocesamiento y las fuentes web.
+- **Demo publicada:** https://eternal-bloom-3d.vercel.app/
+- **Repositorio:** https://github.com/Jhonn16ax/ETERNAL-BLOOM-3D
 
-No abras `index.html` directamente con doble clic: los módulos JavaScript necesitan un servidor local.
+## Archivos
 
-## Tecnología
+| Archivo | Para qué sirve |
+|---|---|
+| `GUION-TIKTOK-20-SEGUNDOS.md` | Narración, tiempos y textos que aparecen en el video. |
+| `STORYBOARD-Y-GRABACION.md` | Qué grabar en cada toma y cómo conseguir las escenas. |
+| `COPYS-Y-HASHTAGS.md` | Descripción, hashtags, hooks alternativos y comentario fijado. |
+| `CHECKLIST-DE-PUBLICACION.md` | Preparación, edición y revisión antes de publicar. |
+| `IDEAS-PARA-SIGUIENTES-VIDEOS.md` | Ideas para continuar mostrando el producto y la marca. |
 
-- HTML5 y CSS3
-- JavaScript ES Modules
-- Three.js 0.160.0
-- EffectComposer, RenderPass y UnrealBloomPass
-- Geometría procedural, instancias 3D y WebGL
+## Concepto creativo
 
-## Personalización
+No presentar ETERNAL BLOOM como una clase de programación ni como una captura de código. El protagonista es el resultado: un girasol 3D que florece, gira, cambia de color y libera partículas, acompañado por un jardín y mariposas animadas.
 
-- Colores de las flores: objeto `palettes` en `main.js`.
-- Número y forma de pétalos: función `buildFlower`.
-- Mensajes de estrellas: atributos `data-message` en `index.html`.
-- Tipografía, colores y composición: `styles.css`.
+**Idea central del primer video:**  
+“¿Y si una simple idea se convierte en una experiencia 3D?”
 
-## Antes de vender
+## Identidad visual de JHONN.DEV
 
-1. Prueba en varios navegadores y en un celular real.
-2. Explica que Three.js, sus módulos y las fuentes web se cargan desde servicios externos y requieren internet.
-3. Revisa la licencia de uso antes de ofrecer el paquete comercialmente.
+- Estética oscura, elegante y cinematográfica.
+- Dorado del girasol como color protagonista.
+- Violeta y rosa como colores de ambiente.
+- Textos cortos, grandes y fáciles de leer.
+- Firma JHONN.DEV al final, sin tapar la demostración.
 
-## Licencia
+## Cómo usar este kit
 
-Consulta `LICENCIA-DE-USO.md`. Es una plantilla inicial que debe revisarse y adaptarse antes de ofrecer el producto comercialmente. Las bibliotecas y recursos externos mantienen sus licencias originales.
+1. Abre el guion y el storyboard.
+2. Graba la demo desde el enlace publicado.
+3. Edita los clips en formato vertical 9:16.
+4. Usa el copy de publicación y revisa el checklist.
+5. Publica y observa qué parte del video genera más interacción.
+
+**JHONN.DEV — Creative Code · 3D Experiences**
