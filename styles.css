@@ -40,7 +40,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .swatch{width:27px;height:27px;border:1px solid transparent;border-radius:50%;padding:4px;background:transparent;cursor:pointer;transition:.2s}
 .swatch span{display:block;width:100%;height:100%;border-radius:50%}
 .swatch.active{border-color:rgba(255,255,255,.9);transform:scale(1.13);box-shadow:0 0 15px rgba(255,255,255,.14)}
-.swatch-rose{background:linear-gradient(135deg,#ffd1e4,#d34f93)}.swatch-violet{background:linear-gradient(135deg,#e4c6ff,#8854d5)}.swatch-gold{background:linear-gradient(135deg,#fff0b4,#d28a2c)}.swatch-ice{background:linear-gradient(135deg,#d5f7ff,#5d9fd7)}
+.swatch-rose{background:linear-gradient(135deg,#ffd1e4,#d34f93)}.swatch-violet{background:linear-gradient(135deg,#e4c6ff,#8854d5)}.swatch-gold{background:linear-gradient(135deg,#fff9ba,#f0a51b)}.swatch-ice{background:linear-gradient(135deg,#d5f7ff,#5d9fd7)}
 .button-row{display:flex;gap:9px}
 .primary-button,.icon-button{height:43px;border:0;border-radius:9px;cursor:pointer;transition:transform .2s,filter .2s,background .2s}
 .primary-button{flex:1;background:linear-gradient(100deg,#eaa3c5,#b981c6);color:#17101d;font-weight:700;font-size:10px;letter-spacing:.03em;box-shadow:0 8px 25px rgba(207,125,177,.16)}
@@ -51,9 +51,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .flower-stage{position:relative;min-height:610px;height:min(76vh,730px);display:grid;place-items:center;isolation:isolate}
 #scene{position:absolute;inset:0;z-index:2;cursor:grab;touch-action:pan-y}
 #scene:active{cursor:grabbing}#scene canvas{display:block;width:100%;height:100%;outline:none}
-.stage-glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(209,105,173,.25),rgba(100,90,170,.09) 43%,transparent 70%);filter:blur(18px);z-index:0}
-.stage-ring{position:absolute;width:69%;aspect-ratio:1;border:1px solid rgba(231,185,220,.13);border-radius:50%;z-index:1;transform:rotateX(68deg) rotateZ(-18deg);box-shadow:0 0 30px rgba(200,150,210,.03)}
-.ring-two{width:84%;border-color:rgba(160,168,231,.1);transform:rotateX(68deg) rotateZ(32deg)}
+.stage-glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(247,190,89,.28),rgba(169,120,154,.10) 43%,transparent 70%);filter:blur(18px);z-index:0}
+.stage-ring{position:absolute;width:69%;aspect-ratio:1;border:1px solid rgba(244,211,151,.19);border-radius:50%;z-index:1;transform:rotateX(68deg) rotateZ(-18deg);box-shadow:0 0 30px rgba(236,185,98,.06)}
+.ring-two{width:84%;border-color:rgba(237,187,117,.13);transform:rotateX(68deg) rotateZ(32deg)}
 .stage-moon{position:absolute;z-index:0;top:9%;left:18%;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff4e9,#efcce1 48%,rgba(239,204,225,.03) 72%);box-shadow:0 0 55px rgba(237,187,221,.22);opacity:.7}
 .stage-caption{position:absolute;z-index:3;bottom:32px;display:flex;align-items:center;gap:13px;color:#c4b9ce;font-size:8px;letter-spacing:.27em;pointer-events:none}
 .caption-line{width:28px;height:1px;background:rgba(240,168,200,.5)}
