@@ -11,7 +11,12 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
   <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
   </script>
 </head>
 <body>
@@ -76,14 +81,12 @@
         <div class="stage-glow"></div><div class="stage-ring ring-one"></div><div class="stage-ring ring-two"></div>
         <div class="stage-moon"></div>
         <div id="scene"></div>
-        <div class="butterfly butterfly-one" role="button" tabindex="0" aria-label="Mariposa interactiva"><span>🦋</span></div>
-        <div class="butterfly butterfly-two" role="button" tabindex="0" aria-label="Mariposa interactiva"><span>🦋</span></div>
         <button class="wish-star star-one" data-message="Que nunca te falten motivos para sonreír. ✨" aria-label="Descubrir mensaje secreto">✦</button>
         <button class="wish-star star-two" data-message="Tu forma de ser hace más bonito este mundo. ♡" aria-label="Descubrir mensaje secreto">✧</button>
         <button class="wish-star star-three" data-message="Ojalá la vida te regale tantas cosas bonitas como las que mereces. 🌷" aria-label="Descubrir mensaje secreto">✦</button>
         <div class="stage-caption"><span class="caption-line"></span> ETERNAL SUNFLOWER <span class="caption-line"></span></div>
         <div class="corner-note">UN JARDÍN<br><strong>INTERACTIVO</strong></div>
-        <div class="stage-instruction">TOCA LAS ESTRELLAS PARA DESCUBRIR MENSAJES</div>
+        <div class="stage-instruction">TOCA EL GIRASOL O LAS MARIPOSAS</div>
       </div>
     </section>
 
