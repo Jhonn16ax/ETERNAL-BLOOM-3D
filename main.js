@@ -33,7 +33,7 @@ const palettes = {
 
 // Scene, camera and cinematic light.
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#100d20');
+scene.background = null;
 scene.fog = new THREE.FogExp2(0x100d20, 0.018);
 
 const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 100);
@@ -42,7 +42,7 @@ camera.lookAt(0, 0.05, 0);
 
 const renderer = new THREE.WebGLRenderer({
   antialias: true,
-  alpha: false,
+  alpha: true,
   powerPreference: 'high-performance'
 });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
@@ -362,6 +362,21 @@ ground.rotation.x = -Math.PI / 2;
 ground.position.y = -1.56;
 ground.receiveShadow = true;
 scene.add(ground);
+
+const gardenHalo = new THREE.Mesh(
+  new THREE.TorusGeometry(3.95, 0.012, 8, 160),
+  new THREE.MeshBasicMaterial({ color: '#c58c47', transparent: true, opacity: 0.30 })
+);
+gardenHalo.rotation.x = Math.PI / 2;
+gardenHalo.position.y = -1.535;
+scene.add(gardenHalo);
+const gardenHaloInner = new THREE.Mesh(
+  new THREE.TorusGeometry(2.45, 0.008, 8, 140),
+  new THREE.MeshBasicMaterial({ color: '#e3b86e', transparent: true, opacity: 0.17 })
+);
+gardenHaloInner.rotation.x = Math.PI / 2;
+gardenHaloInner.position.y = -1.532;
+scene.add(gardenHaloInner);
 
 const grassGeometry = new THREE.ConeGeometry(0.022, 0.32, 5, 1);
 const grassMaterial = new THREE.MeshStandardMaterial({ color: '#4c8150', roughness: 0.9, side: THREE.DoubleSide });
