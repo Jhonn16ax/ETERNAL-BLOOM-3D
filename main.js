@@ -170,7 +170,7 @@ function createPetalLayer(count, length, width, radialOffset, rotationOffset, de
     const angle = i / count * Math.PI * 2 + rotationOffset;
     const petal = new THREE.Group();
     // Each petal begins at the edge of the seed disk, not at the flower's center.
-    petal.position.set(Math.sin(angle) * radialOffset, 0, Math.cos(angle) * radialOffset);
+    petal.position.set(Math.sin(angle) * radialOffset, 0.18, Math.cos(angle) * radialOffset);
     petal.rotation.y = angle;
     petal.rotation.x = -0.075 - (i % 4) * 0.012;
     petal.rotation.z = Math.sin(angle * 2) * 0.012;
